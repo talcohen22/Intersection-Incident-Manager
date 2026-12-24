@@ -92,11 +92,6 @@ export default function IncidentTable(props: Props) {
                       }}
                     >
                       <Typography sx={{ fontWeight: 600 }}>{i.intersection}</Typography>
-                      {i.description && (
-                        <Typography variant="body2" color="text.secondary">
-                          {i.description}
-                        </Typography>
-                      )}
                     </TableCell>
                     <TableCell>{TYPE_LABEL[i.type]}</TableCell>
                     <TableCell>

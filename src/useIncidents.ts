@@ -26,14 +26,12 @@ export function useIncidents() {
 
   const addIncident = useCallback((v: FormValues) => {
     const now = new Date().toISOString();
-    const description = v.description.trim();
     const incident: Incident = {
       id: crypto.randomUUID(),
       intersection: v.intersection.trim(),
       type: v.type as Incident['type'],
       severity: v.severity as Severity,
       status: 'open',
-      description: description || undefined,
       reportedAt: now,
       updatedAt: now,
     };

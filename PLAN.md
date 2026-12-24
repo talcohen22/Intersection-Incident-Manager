@@ -14,7 +14,6 @@ interface Incident {
   type: 'accident' | 'signal_failure' | 'road_hazard' | 'congestion' | 'other';
   severity: Severity;
   status: Status;       // defaults to 'open'
-  description?: string; // optional
   reportedAt: string;   // ISO timestamp
   updatedAt: string;    // ISO timestamp
 }

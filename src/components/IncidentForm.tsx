@@ -18,7 +18,6 @@ import {
   type Severity,
 } from '../types';
 import {
-  MAX_DESCRIPTION,
   MAX_INTERSECTION,
   validateForm,
   type FormErrors,
@@ -36,7 +35,6 @@ const EMPTY: FormValues = {
   intersection: '',
   type: '',
   severity: 'medium',
-  description: '',
 };
 
 export default function IncidentForm({ open, intersections, onClose, onSubmit }: Props) {
@@ -123,15 +121,6 @@ export default function IncidentForm({ open, intersections, onClose, onSubmit }:
                 </MenuItem>
               ))}
             </TextField>
-            <TextField
-              label="Description (optional)"
-              multiline
-              minRows={3}
-              value={values.description}
-              onChange={(e) => update({ description: e.target.value })}
-              error={!!errors.description}
-              helperText={errors.description ?? `${values.description.length}/${MAX_DESCRIPTION}`}
-            />
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>

@@ -112,13 +112,11 @@ export interface FormValues {
   intersection: string;
   type: Incident['type'] | '';
   severity: Severity | '';
-  description: string;
 }
 
 export type FormErrors = Partial<Record<keyof FormValues, string>>;
 
 export const MAX_INTERSECTION = 80;
-export const MAX_DESCRIPTION = 300;
 
 export function validateForm(v: FormValues): FormErrors {
   const errors: FormErrors = {};
@@ -129,7 +127,5 @@ export function validateForm(v: FormValues): FormErrors {
     errors.intersection = `Max ${MAX_INTERSECTION} characters`;
   if (!v.type) errors.type = 'Select an incident type';
   if (!v.severity) errors.severity = 'Select a severity';
-  if (v.description.trim().length > MAX_DESCRIPTION)
-    errors.description = `Max ${MAX_DESCRIPTION} characters`;
   return errors;
 }

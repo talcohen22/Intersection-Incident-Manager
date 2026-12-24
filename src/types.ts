@@ -13,7 +13,6 @@ export interface Incident {
   type: IncidentType;
   severity: Severity;
   status: Status;
-  description?: string;
   reportedAt: string;
   updatedAt: string;
 }
