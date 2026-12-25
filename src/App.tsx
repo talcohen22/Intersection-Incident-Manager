@@ -87,6 +87,11 @@ export default function App() {
         onClose={() => setFormOpen(false)}
         onSubmit={(v) => {
           addIncident(v);
+          // New incidents are Open; clear filters only if they would hide it.
+          const hidden =
+            (filters.status !== 'all' && filters.status !== 'open') ||
+            (filters.severity !== 'all' && filters.severity !== v.severity);
+          if (hidden) setFilters(DEFAULT_FILTERS);
           setFormOpen(false);
         }}
       />

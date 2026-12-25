@@ -71,7 +71,7 @@ Library: `react-hot-toast` (small, one `<Toaster />` in `main.tsx`, call `toast.
 
 - Toasts are fired from `useIncidents` (the only place that mutates data), so the UI components stay free of toast logic.
 - Filter changes do not show a toast. They are instant and visible in the table.
-- Position: top-right, 3s duration. The id is the incident id plus the action, so rapid repeated clicks replace the previous toast instead of stacking.
+- Position: bottom-right, 3s duration. The id is the incident id plus the action, so rapid repeated clicks replace the previous toast instead of stacking.
 
 ## 3. Edge cases
 

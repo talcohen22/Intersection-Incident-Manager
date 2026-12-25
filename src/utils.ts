@@ -44,11 +44,9 @@ export function filterIncidents(list: Incident[], f: Filters): Incident[] {
 }
 
 export interface Summary {
-  total: number;
   active: number;
   open: number;
   inProgress: number;
-  resolved: number;
   criticalActive: number;
   oldestUnhandled: Incident | null;
   activeBySeverity: Record<Severity, number>;
@@ -60,14 +58,10 @@ export function computeSummary(list: Incident[]): Summary {
   ) as Record<Severity, number>;
   let open = 0;
   let inProgress = 0;
-  let resolved = 0;
   let oldest: Incident | null = null;
 
   for (const i of list) {
-    if (i.status === 'resolved') {
-      resolved++;
-      continue;
-    }
+    if (i.status === 'resolved') continue;
     if (i.status === 'open') {
       open++;
       if (!oldest || time(i.reportedAt) < time(oldest.reportedAt)) oldest = i;
@@ -76,11 +70,9 @@ export function computeSummary(list: Incident[]): Summary {
   }
 
   return {
-    total: list.length,
     active: open + inProgress,
     open,
     inProgress,
-    resolved,
     criticalActive: activeBySeverity.critical,
     oldestUnhandled: oldest,
     activeBySeverity,
